@@ -21,12 +21,12 @@ jobs:
     - name: Instalar PyInstaller y librerias del proyecto
       run: |
         python -m pip install --upgrade pip
-        pip install pyinstaller flask openpyxl pandas
+        pip install pyinstaller flask flask-cors openpyxl pandas
         if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
     - name: Compilar ejecutable
       run: |
-        pyinstaller --noconfirm --onefile --windowed --add-data "devonne.html;." --add-data "miranda.html;." --add-data "suresh.html;." --add-data "suresh_2.html;." --add-data "william.html;." --add-data "index.js;." app.py
+        pyinstaller --noconfirm --onefile --windowed --collect-all flask --collect-all flask_cors --add-data "devonne.html;." --add-data "miranda.html;." --add-data "suresh.html;." --add-data "suresh_2.html;." --add-data "william.html;." --add-data "index.js;." app.py
 
     - name: Guardar ejecutable
       uses: actions/upload-artifact@v4
